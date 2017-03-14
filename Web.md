@@ -58,7 +58,7 @@ Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer 
  `</VirtualHost>`<br>
 
 
-# Commande de démarrage
+# Installation
 
 La commande à exécuter pour démarrer apache est la suivante :
 <pre>sudo docker run -p 80:80 -d thomasscuflaire/adminreseauprojet:web</pre>
