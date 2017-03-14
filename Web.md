@@ -1,6 +1,6 @@
 # Le Dockerfile
 
-Dans le dockerfile nous avons commencé par inclure apache avec php 7.1 : 
+Dans le [Dockerfile](https://github.com/tetralli/AdminReseauProjet/blob/master/web/Dockerfile) nous avons commencé par inclure apache avec php 7.1 : 
 <pre>FROM php:7.1-apache</pre>
 Ensuite on exécute une série de commandes nécessaires pour mettre en place les différents éléments d'Apache tel que pdo_mysql dont on aura besoin pour communiquer avec la base de donnée: 
 <pre>
@@ -44,14 +44,14 @@ CMD /usr/sbin/apache2ctl -D FOREGROUND
 
 Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés. En voici un exemple :
 
-` <VirtualHost *:80>`<br>
-   `ServerName www.wt17.ephec-ti.be`<br>
-   `DocumentRoot /var/www/site1`<br>
+` <VirtualHost *:80>` Redirection de toutes les ip vers le port 80<br>
+   `ServerName www.wt17.ephec-ti.be` Définition du nom de serveur<br>
+   `DocumentRoot /var/www/site1` Définition de son emplacement<br>
    `<Directory /var/www/site1/>`<br>
        `Options Indexes FollowSymLinks MultiViews`<br>
-       `AllowOverride All`<br>
-       `Order deny,allow`<br>
-       `Allow from all`<br>
+       `AllowOverride All` On écrase les options par défault<br>
+       `Order deny,allow` Définition de l'ordre d'acceptation/refus <br>
+       `Allow from all` Autorisation de toutes les adresses ip<br>
    `</Directory>`<br>
    `ErrorLog ${APACHE_LOG_DIR}/error.log`<br>
    `CustomLog ${APACHE_LOG_DIR}/access.log combined`<br>
