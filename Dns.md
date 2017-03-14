@@ -20,3 +20,13 @@ pour installer le container sur le vps et lancé l'image il n'y a qu'une command
 > sudo docker run --name dnsserver1 -d -p 53:53/udp -p 53:53 thomasscuflaire/adminreseauprojet:dns
  
 ensuite le container est en route et fonctionnel
+
+***
+
+# Mise a jour
+pour faire une mise a jour on fait la mise a jour dans nos fichier sur github, le docker rebuild le container 
+et ensuite sur le vps il suffit de faire les commande si dessous lorsque la build est finie
+
+> sudo docker stop dnsserver1
+> sudo docker rm dnsserver1
+> sudo docker run --name dnsserver1 -d -p 53:53/udp -p 53:53 thomasscuflaire/adminreseauprojet:dns
