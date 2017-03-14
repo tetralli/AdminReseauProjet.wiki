@@ -7,8 +7,8 @@
 
 pour le créer nous avons utiliser un 
 [Dockerfile](https://github.com/tetralli/AdminReseauProjet/blob/master/dns/Dockerfile)
-qui ajoute directement dans le container le fichier 
-et le [fichier de zone](https://github.com/tetralli/AdminReseauProjet/blob/master/dns/db.wt17.ephec-ti.be.hosts)
+qui ajoute directement dans le container le fichier [named.conf.local](https://github.com/tetralli/AdminReseauProjet/blob/master/dns/named.conf.local) dans le dossier /etc/bind
+et le fichier de zone [db.wt17.ephec-ti.be.hosts](https://github.com/tetralli/AdminReseauProjet/blob/master/dns/db.wt17.ephec-ti.be.hosts) qu'il ajoute dans le dossier /var/lib/bind en le renommant wt17.ephec-ti.be
 
 
 ***
