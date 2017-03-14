@@ -42,8 +42,21 @@ CMD /usr/sbin/apache2ctl -D FOREGROUND
 
 # Le fichier de config
 
-Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés.
-
+Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés. En voici un exemple :
+<pre>
+> <VirtualHost *:80>
+>   ServerName www.wt17.ephec-ti.be
+>   DocumentRoot /var/www/site1
+>   <Directory /var/www/site1/>
+>       Options Indexes FollowSymLinks MultiViews
+>       AllowOverride All
+>       Order deny,allow
+>       Allow from all
+>   </Directory>
+>   ErrorLog ${APACHE_LOG_DIR}/error.log
+>   CustomLog ${APACHE_LOG_DIR}/access.log combined
+> </VirtualHost>
+</pre>
 
 # Commande de démarrage
 
