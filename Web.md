@@ -42,4 +42,4 @@ CMD /usr/sbin/apache2ctl -D FOREGROUND
 
 # Le fichier de config
 
-Concernant la config d'Apache, nous avons utiliser les virtualhost pour créer les 3 différents sites demandés.
+Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés.
