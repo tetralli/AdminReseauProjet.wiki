@@ -1,5 +1,8 @@
 # Dockerfile
 
+_Voici la description du [Dockerfile](https://github.com/tetralli/AdminReseauProjet/blob/master/bdd/Dockerfile) mysql_
+
+Téléchargement de ubuntu 14:04
 <pre>
 FROM ubuntu:14.04.20170123
 </pre>
