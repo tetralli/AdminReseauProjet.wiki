@@ -39,3 +39,5 @@ Et enfin on exécute le tout
 <pre>
 CMD /usr/sbin/apache2ctl -D FOREGROUND
 </pre>
+
+# Le fichier de config
