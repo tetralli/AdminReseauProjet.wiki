@@ -57,6 +57,7 @@ Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer 
    `CustomLog ${APACHE_LOG_DIR}/access.log combined`<br>
  `</VirtualHost>`<br>
 
+Dans notre cas, les 3 sites ont ce schéma de config, juste que pour le 3e comme il ne doit être accessible qu'en interne, nous lui avons mis des règles concernant l'acceptation de certaines adresses IP seulement.
 
 # Installation
 
