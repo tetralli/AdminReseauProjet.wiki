@@ -1,1 +1,41 @@
 # Le Dockerfile
+
+Dans le dockerfile nous avons commencé par inclure apache avec php 7.1 : 
+<pre>FROM php:7.1-apache</pre>
+Ensuite on exécute une série de commandes nécessaires pour mettre en place les différents éléments d'Apache tel que pdo_mysql dont on aura besoin pour communiquer avec la base de donnée: 
+<pre>
+RUN apt-get update && apt-get install -y locales git-core libsqlite3-dev libicu-dev libfreetype6-dev libjpeg62-turbo-dev libmcrypt-dev libpng12-dev libpq-dev libexif-dev libmcrypt-dev libpng12-dev libjpeg-dev && rm -rf /var/lib/apt/lists/* \
+        && docker-php-ext-configure gd --with-png-dir=/usr --with-freetype-dir=/usr/include/ --with-jpeg-dir=/usr/include \
+        && docker-php-ext-install gd mysqli pdo pdo_mysql pdo_sqlite pdo_pgsql json
+</pre>
+Ensuite on précise l'activation des sites, suivis par 
+la création des variables d'environnement nécessaires
+
+<pre>Activation des mods php 
+RUN a2enmod rewrite 
+Déclaration des variables d'environnement 
+ENV APACHE_RUN_USER www-data 
+ENV APACHE_RUN_GROUP www-data 
+ENV APACHE_LOG_DIR /var/log/apache2 
+ENV APACHE_LOCK_DIR /var/lock/apache2 
+ENV APACHE_PID_FILE /var/run/apache2.pid </pre>
+
+Ensuite on précise qu'il travail sur le port 80
+<pre>EXPOSE 80</pre>
+
+Puis on fait en sorte qu'il prenne les trois sites se trouvant sur github pour les injecter dans le container à la bonne place
+<pre>
+ADD www /var/www/site1
+ADD b2b /var/www/site2
+ADD intranet /var/www/site3
+</pre>
+
+On fait pareil avec la config
+<pre>
+ADD apache-config.conf /etc/apache2/sites-enabled/000-default.conf
+</pre>
+
+Et enfin on exécute le tout
+<pre>
+CMD /usr/sbin/apache2ctl -D FOREGROUND
+</pre>
