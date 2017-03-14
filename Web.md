@@ -43,3 +43,9 @@ CMD /usr/sbin/apache2ctl -D FOREGROUND
 # Le fichier de config
 
 Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés.
+
+
+# Commande de démarrage
+
+La commande à exécuter pour démarrer apache est la suivante :
+<pre>sudo docker run -p 80:80 -d thomasscuflaire/adminreseauprojet:web</pre>
