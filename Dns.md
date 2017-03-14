@@ -7,6 +7,8 @@
 
 pour le créer nous avons utiliser un 
 [Dockerfile](https://github.com/tetralli/AdminReseauProjet/blob/master/dns/Dockerfile)
+qui ajoute directement dans le container le fichier 
+et le 
 
 
 ***
