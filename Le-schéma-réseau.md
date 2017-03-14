@@ -1,1 +1,1 @@
-[schéma réseau](https://github.com/tetralli/AdminReseauProjet/blob/master/sch%C3%A9ma%20r%C3%A9seau.PNG)
+![schéma réseau](https://github.com/tetralli/AdminReseauProjet/blob/master/sch%C3%A9ma%20r%C3%A9seau.PNG)
