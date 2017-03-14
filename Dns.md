@@ -14,4 +14,5 @@ pour le créer nous avons utiliser un dockerfile
 pour installer le container sur le vps et lancé l'image il n'y a qu'une commande à faire
 
 > sudo docker run --name dnsserver1 -d -p 53:53/udp -p 53:53 thomasscuflaire/adminreseauprojet:dns
- ensuite le container est en route et fonctionnel
+ 
+ensuite le container est en route et fonctionnel
