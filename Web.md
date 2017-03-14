@@ -11,9 +11,9 @@ RUN apt-get update && apt-get install -y locales git-core libsqlite3-dev libicu-
 Ensuite on précise l'activation des sites, suivis par 
 la création des variables d'environnement nécessaires
 
-<pre>Activation des mods php 
+<pre>
+RUN a2enmod php7
 RUN a2enmod rewrite 
-Déclaration des variables d'environnement 
 ENV APACHE_RUN_USER www-data 
 ENV APACHE_RUN_GROUP www-data 
 ENV APACHE_LOG_DIR /var/log/apache2 
