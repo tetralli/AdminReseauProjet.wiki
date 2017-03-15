@@ -42,7 +42,7 @@ CMD /usr/sbin/apache2ctl -D FOREGROUND
 
 # Le fichier de config
 
-Concernant la config d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés. En voici un exemple :
+Concernant la [config](https://github.com/tetralli/AdminReseauProjet/blob/master/web/apache-config.conf) d'Apache, nous avons utilisé les virtualhosts pour créer les 3 différents sites demandés. En voici un exemple :
 
 ` <VirtualHost *:80>` Redirection de toutes les ip vers le port 80<br>
    `ServerName www.wt17.ephec-ti.be` Définition du nom de serveur<br>
