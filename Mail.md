@@ -1,6 +1,6 @@
 ## pour installer le serveur mail j'ai créer un container Ubuntu avec cette commande
 
-    sudo docker run -itd --name=mail -h wt12.ephec-ti.be -p 25:25/tcp c -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993 -v /mail/postix:/etc/postfix -v /mail/dovecot:/etc/dovecot ubuntu
+    sudo docker run -itd --name=mail -h wt17.ephec-ti.be -p 25:25/tcp c -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993 -v /mail/postix:/etc/postfix -v /mail/dovecot:/etc/dovecot ubuntu
 
 # postfix
 ## **mettre la mise a jour de linux**
