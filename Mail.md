@@ -1,47 +1,28 @@
-## pour installer le serveur mail j'ai créer un container Ubuntu avec cette commande
 
-    sudo docker run -itd --name=mail -h wt17.ephec-ti.be -p 25:25/tcp c -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993 -v /mail/postix:/etc/postfix -v /mail/dovecot:/etc/dovecot ubuntu
+Dans le [Dockerfile](https://github.com/tetralli/AdminReseauProjet/blob/master/mail/Dockerfile) nous avons inclus ubuntu 14.04 :
+<pre>FROM ubuntu:14.04</pre>
+Ensuite on éxecute une série de commande pour installer les éléments nécessaire pour le fonctionnement de dovecot et postfix :
+<pre>
+RUN apt-get update
+RUN apt-get install -y postfix postfix-mysql dovecot-common dovecot-pop3d dovecot-imapd openssl dovecot-mysql
+ADD postfix /etc/postfix
+ADD dovecot /etc/dovecot
+RUN groupadd -g 5000 vmail && \
+    useradd -g vmail -u 5000 vmail -d /home/vmail -m && \
+    chgrp postfix /etc/postfix/mysql-*.cf && \
+    chgrp vmail /etc/dovecot/dovecot.conf && \
+    chmod g+r /etc/dovecot/dovecot.conf
 
-# postfix
-## **mettre la mise a jour de linux**
+RUN postconf -e virtual_uid_maps=static:5000 && \
+    postconf -e virtual_gid_maps=static:5000 && \
+    postconf -e virtual_mailbox_domains=mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf && \
+    postconf -e virtual_mailbox_maps=mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf && \
+    postconf -e virtual_alias_maps=mysql:/etc/postfix/mysql-virtual-alias-maps.cf,mysql:/etc/postfix/mysql-email2email.cf && \
+    postconf -e virtual_transport=dovecot && \
+    postconf -e dovecot_destination_recipient_limit=1 && \
+    # specially for docker
+    postconf -F '*/*/chroot = n'
 
-    apt-get update
-
-## **installé postfix**
-
-    apt-get install postfix
-
-## **configuration postfix**
-
-### **dans le fichier main.cf modifier les lignes:**
-
-    myhostname = nom de votre serveur de mail
-
-    myorigine =nom de domaine de votre serveur
-
-### **rajouté les lignes suivante**
-
-    home_mailbox=Maildir/
-
-    virtual_maps =hash:/etc/postfix/virtual
-
-### **dans le fichier master.cf décommenter les lignes suivantes:**
-
-    submission inet n - y - - smtpd smtp inet n - y - - smtpd
-
-### **pour ma redirection a ajoute un fichier virtual dans /etc/postfix et on rajoute dans mon cas:**
-
-    "à compléter"
-
-# Dovecot
-## **installé dovecot**
-
-    apt-get install dovecot-imapd
-
-    apt-get install dovecot-pop3d
-
-## configuration dovecot
-
-### **ajouter dans le fichier dovecot.conf les lignes suivante**
-
-    protocols = imap pop3 mail_location = maildir:~/Maildir
+RUN echo "dovecot   unix  -       n       n       -       -       pipe"  >> /etc/postfix/master.cf && \
+    echo '    flags=DRhu user=vmail:vmail argv=/usr/lib/dovecot/deliver -d ${recipient}' >> /etc/postfix/master.cf
+</pre>
