@@ -45,3 +45,10 @@ EXPOSE 993
 </pre>
 Puis on exécute le point de départ :
 <pre>CMD sh start.sh</pre>
+
+# Installation 
+La commande à exécuter pour démarrer le service mail est la suivante :
+<pre>
+sudo docker run --name=mail -i -t -d -e APP_HOST=79.137.39.38 -e DB_NAME=email -p 25:25 -p 110:110 -p 143:143 -p 995:995 -p 587:587 -v /var/run/mysqld/:/var/run/mysqld -v /home/vmail:/home/vmail/ thomasscuflaire/adminreseauprojet:mail
+</pre>
+En modifiant l'adresse de la base de donnée et son nom
