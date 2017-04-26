@@ -43,3 +43,5 @@ EXPOSE 143
 EXPOSE 995
 EXPOSE 993
 </pre>
+Puis on exécute le point de départ :
+<pre>CMD sh start.sh</pre>
