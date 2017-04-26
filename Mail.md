@@ -26,3 +26,20 @@ RUN postconf -e virtual_uid_maps=static:5000 && \
 RUN echo "dovecot   unix  -       n       n       -       -       pipe"  >> /etc/postfix/master.cf && \
     echo '    flags=DRhu user=vmail:vmail argv=/usr/lib/dovecot/deliver -d ${recipient}' >> /etc/postfix/master.cf
 </pre>
+Ensuite on encode les paramètre pour l'acces aux utilisateurs stockés dans la base de donnée :
+<pre>
+ENV DB_HOST localhost
+ENV DB_USER root
+ENV DB_PASSWORD wt17
+</pre>
+Et enfin on expose les ports nécessaires :
+<pre>
+# SMTP ports
+EXPOSE 25
+EXPOSE 587  
+# POP and IMAP ports  
+EXPOSE 110
+EXPOSE 143
+EXPOSE 995
+EXPOSE 993
+</pre>
