@@ -63,3 +63,16 @@ pour installé il suffit de faire la commande la commande permet de lancé une i
 
 [dockerfile](https://github.com/tetralli/AdminReseauProjet/blob/master/voip/Dockerfile)
 
+[extensions.conf](https://github.com/tetralli/AdminReseauProjet/blob/master/voip/extensions.conf)
+
+[sip.conf](https://github.com/tetralli/AdminReseauProjet/blob/master/voip/sip.conf)
+
+[user.conf](https://github.com/tetralli/AdminReseauProjet/blob/master/voip/users.conf)
+
+[voicemail.conf](https://github.com/tetralli/AdminReseauProjet/blob/master/voip/voicemail.conf)
+
+
+
+
+
+
