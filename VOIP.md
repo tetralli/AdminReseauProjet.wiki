@@ -20,18 +20,31 @@ pour installé il suffit de faire la commande la commande permet de lancé une i
 # Liste de numéro interne
 
 6000=> voicemail des secretaires
+
 6001=> secretaire
+
 7000=> voicemail des ouvriers
+
 7001=> ouvrier 1
+
 7002=> ouvrier 2
+
 8000=> voicemail des comptables
+
 8001=> comptable 1
+
 8002=> comptable 2
+
 8999=> le premier comptable disponible
+
 9000=> voicemail des commerciaux
+
 9001=> commercial 1
+
 9002=> commercial 2
+
 10000=> voicemail du directeur
+
 10002=> directeur
 
 # Liste des Numero Externe
