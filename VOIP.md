@@ -44,7 +44,7 @@ pour installé il suffit de faire la commande la commande permet de lancé une i
 
 40XX => Les commerciaux
 
-# Les fichiers de config
-
 50XX => Les directeurs
+
+# Les fichiers de config
 
