@@ -1,4 +1,4 @@
-.# installation
+# installation
 
 pour installé il suffit de faire la commande la commande permet de lancé une image asterisk avec les port forwardé sur le vps:
 
