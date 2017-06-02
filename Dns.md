@@ -24,7 +24,7 @@ ensuite le container est en route et fonctionnel
 ***
 
 # Mise a jour
-*soit on fait via github pour se faire on fait la mise a jour dans nos fichier sur github, le docker rebuild le container et ensuite sur le vps il suffit de faire les commande si dessous lorsque la build est finie
+* soit on fait via github pour se faire on fait la mise a jour dans nos fichier sur github, le docker rebuild le container et ensuite sur le vps il suffit de faire les commande si dessous lorsque la build est finie
 
 > sudo docker stop dnsserver1
 
@@ -41,4 +41,3 @@ ensuite le container est en route et fonctionnel
 et ensuite on modifie le fichier en respectant les regles des fichiers de config
 
 
-* 
