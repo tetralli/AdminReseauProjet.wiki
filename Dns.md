@@ -24,11 +24,21 @@ ensuite le container est en route et fonctionnel
 ***
 
 # Mise a jour
-pour faire une mise a jour on fait la mise a jour dans nos fichier sur github, le docker rebuild le container 
-et ensuite sur le vps il suffit de faire les commande si dessous lorsque la build est finie
+*soit on fait via github pour se faire on fait la mise a jour dans nos fichier sur github, le docker rebuild le container et ensuite sur le vps il suffit de faire les commande si dessous lorsque la build est finie
 
 > sudo docker stop dnsserver1
 
 > sudo docker rm dnsserver1
 
 > sudo docker run --name dnsserver1 -d -p 53:53/udp -p 53:53 thomasscuflaire/adminreseauprojet:dns
+
+* soit on fait a chaud 
+
+>sudo docker exec -t -i 'le nom de votre container' bash
+
+>vim var/lib/bind/wt17.ephec-ti.be
+
+et ensuite on modifie le fichier en respectant les regles des fichiers de config
+
+
+* 
